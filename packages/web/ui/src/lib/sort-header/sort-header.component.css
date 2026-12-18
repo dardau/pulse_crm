@@ -1,0 +1,13 @@
+button {
+  border: 0;
+  background: none;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0;
+}
+.arrow {
+  display: inline-block;
+  width: 1em;
+  color: var(--primary);
+}

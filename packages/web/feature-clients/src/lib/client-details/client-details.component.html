@@ -1,0 +1,84 @@
+<a routerLink="/clients">← Все клиенты</a>
+
+@if (client.isLoading()) {
+  <p class="muted">Загрузка…</p>
+} @else if (client.error()) {
+  <div class="card" role="alert">
+    Клиент не найден или сервер недоступен.
+    <button type="button" class="link" (click)="client.reload()">
+      Повторить
+    </button>
+  </div>
+} @else if (client.value(); as c) {
+  <header class="page-header">
+    <div>
+      <h1>{{ c.name }}</h1>
+      <ui-badge [tone]="statusTones[c.status]">{{
+        statusLabels[c.status]
+      }}</ui-badge>
+    </div>
+    <div class="actions">
+      <a class="button secondary" [routerLink]="['/clients', c.id, 'edit']"
+        >Редактировать</a
+      >
+      <button
+        type="button"
+        class="danger"
+        [disabled]="deleting()"
+        (click)="remove(c.name)"
+      >
+        Удалить
+      </button>
+    </div>
+  </header>
+
+  <section class="card">
+    <h2>Информация</h2>
+    <dl>
+      <dt>Тип</dt>
+      <dd>{{ typeLabels[c.type] }}</dd>
+      <dt>{{ c.type === 'company' ? 'БИН' : 'ИИН' }}</dt>
+      <dd>{{ c.taxId }}</dd>
+      <dt>Email</dt>
+      <dd>
+        <a [href]="'mailto:' + c.email">{{ c.email }}</a>
+      </dd>
+      <dt>Телефон</dt>
+      <dd>{{ c.phone }}</dd>
+      <dt>Менеджер</dt>
+      <dd>{{ c.manager }}</dd>
+      <dt>Выручка</dt>
+      <dd>{{ c.revenue | currency: 'KZT' : 'symbol-narrow' : '1.0-0' }}</dd>
+      <dt>Адрес</dt>
+      <dd>{{ formatAddress(c) }}</dd>
+      <dt>Создан</dt>
+      <dd>{{ c.createdAt | date: 'dd.MM.yyyy HH:mm' }}</dd>
+      <dt>Теги</dt>
+      <dd class="tags">
+        @for (tag of c.tags; track tag) {
+          <ui-badge>{{ tag }}</ui-badge>
+        } @empty {
+          <span class="muted">—</span>
+        }
+      </dd>
+    </dl>
+  </section>
+
+  @if (c.type === 'company') {
+    <section class="card">
+      <h2>Контактные лица</h2>
+      @for (contact of c.contacts; track contact.id) {
+        <p>
+          <strong>{{ contact.name }}</strong>
+          @if (contact.position) {
+            <span class="muted">· {{ contact.position }}</span>
+          }
+          <br />
+          {{ contact.email }} · {{ contact.phone || '—' }}
+        </p>
+      } @empty {
+        <p class="muted">Контактов нет</p>
+      }
+    </section>
+  }
+}

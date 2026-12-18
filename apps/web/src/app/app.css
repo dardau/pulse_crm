@@ -1,0 +1,35 @@
+.topbar {
+  background: #1f2a44;
+  color: #fff;
+}
+
+.topbar-inner {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  height: 56px;
+}
+
+.logo {
+  color: #fff;
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+nav a {
+  color: #c9d3ea;
+  padding: 0.4rem 0.75rem;
+  border-radius: var(--radius);
+}
+
+nav a.active,
+nav a:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.12);
+  text-decoration: none;
+}
+
+main {
+  padding-top: 1.5rem;
+  padding-bottom: 3rem;
+}

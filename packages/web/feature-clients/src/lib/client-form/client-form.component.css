@@ -1,0 +1,36 @@
+form {
+  display: grid;
+  gap: 1rem;
+}
+
+legend {
+  font-weight: 600;
+  padding: 0 0.25rem;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 0.75rem 1rem;
+  align-items: start;
+}
+
+.radio-group {
+  display: flex;
+  gap: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.contact {
+  padding: 0.75rem 0;
+  border-bottom: 1px dashed var(--border);
+}
+
+.contact:last-of-type {
+  margin-bottom: 0.75rem;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+}

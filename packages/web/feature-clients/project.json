@@ -1,0 +1,9 @@
+{
+  "name": "feature-clients",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "projectType": "library",
+  "sourceRoot": "packages/web/feature-clients/src",
+  "prefix": "crm",
+  "tags": ["scope:web", "type:feature"],
+  "targets": {}
+}

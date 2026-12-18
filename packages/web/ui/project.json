@@ -1,0 +1,9 @@
+{
+  "name": "ui",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "packages/web/ui/src",
+  "prefix": "lib",
+  "projectType": "library",
+  "tags": ["scope:web", "type:ui"],
+  "targets": {}
+}

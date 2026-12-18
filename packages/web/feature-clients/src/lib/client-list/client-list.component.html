@@ -1,0 +1,128 @@
+<header class="page-header">
+  <h1>Клиенты</h1>
+  <a class="button primary" routerLink="/clients/new">+ Новый клиент</a>
+</header>
+
+<section class="filters card" aria-label="Фильтры">
+  <input
+    type="search"
+    placeholder="Поиск по названию, email или БИН/ИИН"
+    aria-label="Поиск"
+    [value]="searchText()"
+    (input)="onSearch($any($event.target).value)"
+  />
+
+  <select aria-label="Статус" (change)="onStatus($any($event.target).value)">
+    <option value="" [selected]="!query().status">Все статусы</option>
+    @for (s of statuses; track s) {
+      <option [value]="s" [selected]="query().status === s">
+        {{ statusLabels[s] }}
+      </option>
+    }
+  </select>
+
+  <select aria-label="Тип" (change)="onType($any($event.target).value)">
+    <option value="" [selected]="!query().type">Все типы</option>
+    @for (t of types; track t) {
+      <option [value]="t" [selected]="query().type === t">
+        {{ typeLabels[t] }}
+      </option>
+    }
+  </select>
+
+  <button type="button" class="link" (click)="resetFilters()">Сбросить</button>
+</section>
+
+@if (clients.error()) {
+  <div class="card error-box" role="alert">
+    Не удалось загрузить клиентов.
+    <button type="button" class="link" (click)="clients.reload()">
+      Повторить
+    </button>
+  </div>
+} @else {
+  <div class="card table-wrap" [class.loading]="clients.isLoading()">
+    <table>
+      <thead>
+        <tr>
+          <th>
+            <ui-sort-header
+              field="name"
+              [sort]="query().sort"
+              (sortChange)="onSort($event)"
+            >
+              Клиент
+            </ui-sort-header>
+          </th>
+          <th>Тип</th>
+          <th>
+            <ui-sort-header
+              field="status"
+              [sort]="query().sort"
+              (sortChange)="onSort($event)"
+            >
+              Статус
+            </ui-sort-header>
+          </th>
+          <th>Менеджер</th>
+          <th class="num">
+            <ui-sort-header
+              field="revenue"
+              [sort]="query().sort"
+              (sortChange)="onSort($event)"
+            >
+              Выручка
+            </ui-sort-header>
+          </th>
+          <th>
+            <ui-sort-header
+              field="createdAt"
+              [sort]="query().sort"
+              (sortChange)="onSort($event)"
+            >
+              Создан
+            </ui-sort-header>
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (client of page()?.items ?? []; track client.id) {
+          <tr>
+            <td>
+              <a [routerLink]="['/clients', client.id]">{{ client.name }}</a>
+              <div class="muted small">{{ client.email }}</div>
+            </td>
+            <td>{{ typeLabels[client.type] }}</td>
+            <td>
+              <ui-badge [tone]="statusTones[client.status]">
+                {{ statusLabels[client.status] }}
+              </ui-badge>
+            </td>
+            <td>{{ client.manager }}</td>
+            <td class="num">
+              {{ client.revenue | currency: 'KZT' : 'symbol-narrow' : '1.0-0' }}
+            </td>
+            <td>{{ client.createdAt | date: 'dd.MM.yyyy' }}</td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="6" class="empty">
+              {{ clients.isLoading() ? 'Загрузка…' : 'Ничего не найдено' }}
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+
+  @if (page(); as p) {
+    <ui-paginator
+      [page]="p.page"
+      [pageSize]="p.pageSize"
+      [total]="p.total"
+      [pageSizes]="pageSizes"
+      (pageChange)="onPage($event)"
+      (pageSizeChange)="onPageSize($event)"
+    />
+  }
+}

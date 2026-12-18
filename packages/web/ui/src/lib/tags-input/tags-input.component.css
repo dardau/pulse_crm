@@ -1,0 +1,33 @@
+.box {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  padding: 0.35rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: #fff;
+}
+.box.disabled {
+  opacity: 0.6;
+}
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  background: #e8eefc;
+  font-size: 0.85rem;
+}
+.tag button {
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+input {
+  flex: 1;
+  min-width: 8rem;
+  border: 0;
+  outline: none;
+  padding: 0.25rem;
+}

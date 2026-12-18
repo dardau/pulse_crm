@@ -1,0 +1,11 @@
+.paginator {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 0.75rem 0;
+}
+.range {
+  margin-right: auto;
+  color: var(--muted);
+}

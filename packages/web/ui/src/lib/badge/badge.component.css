@@ -1,0 +1,23 @@
+span {
+  display: inline-block;
+  padding: 0.1rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+.neutral {
+  background: #e8eefc;
+  color: #2f4fa8;
+}
+.success {
+  background: #e3f6ea;
+  color: #1d7a42;
+}
+.warning {
+  background: #fff3dc;
+  color: #96620b;
+}
+.muted {
+  background: #eceef1;
+  color: #5b6472;
+}

@@ -1,0 +1,177 @@
+<header class="page-header">
+  <h1>{{ isEdit() ? 'Редактирование клиента' : 'Новый клиент' }}</h1>
+  <a [routerLink]="isEdit() ? ['/clients', id()] : ['/clients']">Отмена</a>
+</header>
+
+@if (existing.isLoading()) {
+  <p class="muted">Загрузка…</p>
+}
+
+<form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+  <fieldset class="card">
+    <legend>Основное</legend>
+
+    <div class="radio-group" role="radiogroup" aria-label="Тип клиента">
+      @for (t of types; track t) {
+        <label>
+          <input type="radio" formControlName="type" [value]="t" />
+          {{ typeLabels[t] }}
+        </label>
+      }
+    </div>
+
+    <div class="grid">
+      <label class="field">
+        <span>{{ isCompany() ? 'Название компании' : 'ФИО' }} *</span>
+        <input formControlName="name" autocomplete="off" />
+        @if (error(form.controls.name); as msg) {
+          <small class="error">{{ msg }}</small>
+        }
+      </label>
+
+      <label class="field">
+        <span>{{ taxIdLabel() }} *</span>
+        <input formControlName="taxId" inputmode="numeric" maxlength="12" />
+        @if (error(form.controls.taxId); as msg) {
+          <small class="error">{{ msg }}</small>
+        }
+      </label>
+
+      <label class="field">
+        <span>Email *</span>
+        <input formControlName="email" type="email" />
+        @if (form.controls.email.pending) {
+          <small class="muted">Проверяем…</small>
+        } @else if (error(form.controls.email); as msg) {
+          <small class="error">{{ msg }}</small>
+        }
+      </label>
+
+      <label class="field">
+        <span>Телефон *</span>
+        <input formControlName="phone" placeholder="+7 701 123 45 67" />
+        @if (error(form.controls.phone); as msg) {
+          <small class="error">{{ msg }}</small>
+        }
+      </label>
+
+      <label class="field">
+        <span>Статус</span>
+        <select formControlName="status">
+          @for (s of statuses; track s) {
+            <option [value]="s">{{ statusLabels[s] }}</option>
+          }
+        </select>
+      </label>
+
+      <label class="field">
+        <span>Менеджер *</span>
+        <select formControlName="manager">
+          <option value="" disabled>Выберите…</option>
+          @for (m of managers; track m) {
+            <option [value]="m">{{ m }}</option>
+          }
+        </select>
+        @if (error(form.controls.manager); as msg) {
+          <small class="error">{{ msg }}</small>
+        }
+      </label>
+
+      <label class="field">
+        <span>Годовая выручка, ₸</span>
+        <input formControlName="revenue" type="number" min="0" step="100000" />
+        @if (error(form.controls.revenue); as msg) {
+          <small class="error">{{ msg }}</small>
+        }
+      </label>
+
+      <div class="field">
+        <label for="tags">Теги</label>
+        <ui-tags-input formControlName="tags" inputId="tags" />
+      </div>
+    </div>
+  </fieldset>
+
+  <fieldset class="card" formGroupName="address">
+    <legend>Адрес</legend>
+    <div class="grid">
+      <label class="field">
+        <span>Город *</span>
+        <input formControlName="city" />
+        @if (error(form.controls.address.controls.city); as msg) {
+          <small class="error">{{ msg }}</small>
+        }
+      </label>
+      <label class="field">
+        <span>Улица, дом</span>
+        <input formControlName="street" />
+      </label>
+      <label class="field">
+        <span>Индекс</span>
+        <input formControlName="zip" inputmode="numeric" maxlength="6" />
+        @if (error(form.controls.address.controls.zip)) {
+          <small class="error">6 цифр</small>
+        }
+      </label>
+    </div>
+  </fieldset>
+
+  @if (isCompany()) {
+    <fieldset class="card" formArrayName="contacts">
+      <legend>Контактные лица</legend>
+
+      @for (
+        contact of contacts.controls;
+        track contact.controls.id.value;
+        let i = $index
+      ) {
+        <div class="contact" [formGroupName]="i">
+          <div class="grid">
+            <label class="field">
+              <span>Имя *</span>
+              <input formControlName="name" />
+              @if (error(contact.controls.name); as msg) {
+                <small class="error">{{ msg }}</small>
+              }
+            </label>
+            <label class="field">
+              <span>Должность</span>
+              <input formControlName="position" />
+            </label>
+            <label class="field">
+              <span>Email *</span>
+              <input formControlName="email" type="email" />
+              @if (error(contact.controls.email); as msg) {
+                <small class="error">{{ msg }}</small>
+              }
+            </label>
+            <label class="field">
+              <span>Телефон</span>
+              <input formControlName="phone" />
+              @if (error(contact.controls.phone); as msg) {
+                <small class="error">{{ msg }}</small>
+              }
+            </label>
+          </div>
+          <button type="button" class="link danger" (click)="removeContact(i)">
+            Удалить контакт
+          </button>
+        </div>
+      }
+
+      @if (form.hasError('contactsRequired') && (form.touched || form.dirty)) {
+        <p class="error">У компании должен быть хотя бы один контакт</p>
+      }
+
+      <button type="button" class="secondary" (click)="addContact()">
+        + Добавить контакт
+      </button>
+    </fieldset>
+  }
+
+  <div class="actions">
+    <button type="submit" class="primary" [disabled]="saving()">
+      {{ saving() ? 'Сохраняем…' : 'Сохранить' }}
+    </button>
+  </div>
+</form>
