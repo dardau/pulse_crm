@@ -2,10 +2,10 @@ import { defineConfig } from 'vite';
 
 export default defineConfig(() => ({
   root: import.meta.dirname,
-  cacheDir: '../../../node_modules/.vite/packages/api/products',
+  cacheDir: '../../../node_modules/.vite/packages/api/clients',
   resolve: { tsconfigPaths: true },
   test: {
-    name: 'products',
+    name: 'api-clients',
     watch: false,
     globals: true,
     environment: 'node',
@@ -13,7 +13,7 @@ export default defineConfig(() => ({
     reporters: ['default'],
     passWithNoTests: true,
     coverage: {
-      reportsDirectory: '../../../coverage/packages/api/products',
+      reportsDirectory: '../../../coverage/packages/api/clients',
       provider: 'v8' as const,
     },
   },

@@ -1,5 +1,5 @@
 {
-  "name": "@org/api",
+  "name": "@pulse/api",
   "version": "0.0.1",
   "private": true,
   "dependencies": {

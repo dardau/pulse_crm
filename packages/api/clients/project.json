@@ -1,7 +1,7 @@
 {
-  "name": "products",
+  "name": "api-clients",
   "$schema": "../../../node_modules/nx/schemas/project-schema.json",
-  "sourceRoot": "packages/api/products/src",
+  "sourceRoot": "packages/api/clients/src",
   "projectType": "library",
   "tags": ["scope:api"],
   "targets": {}
